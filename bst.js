@@ -36,4 +36,17 @@ class Tree {
         return root;
 
     };
+
+
+    includes(value) {
+        let current = this.root;
+
+        while (current !== null) {
+            if (current.value === value) return true;
+            if (value < current.value) current = current.left;
+            if (value > current.value) current = current.right;
+        };
+
+        return false;
+    };
 };

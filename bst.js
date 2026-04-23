@@ -49,4 +49,32 @@ class Tree {
 
         return false;
     };
+
+    insert (value) {
+
+        if(this.root === null) {
+            this.root = new Node(value);
+            return;
+        };
+
+        let current = this.root;
+        let parent = null;
+
+        while (current !== null) {
+            if (current.value === value) return;
+
+            if (value < current.value) {
+                parent = current;
+                current = current.left;
+            }
+            if (value > current.value) {
+                parent = current;
+                current = current.right;
+            }
+        };
+
+        if (value < parent.value) parent.left = new Node(value)
+            else if (value > parent.value) parent.right = new Node(value);
+        
+    };
 };

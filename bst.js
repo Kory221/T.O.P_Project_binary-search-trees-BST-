@@ -75,6 +75,47 @@ class Tree {
 
         if (value < parent.value) parent.left = new Node(value)
             else if (value > parent.value) parent.right = new Node(value);
+
+    };
+
+    deleteItem(value) {
         
+        if (this.root === null) return;
+        let current = this.root;
+        let parent = null;
+
+        while (current !== null && current.value !== value) {
+
+            if (value < current.value) {
+                parent = current;
+                current = current.left;
+            }
+            else if (value > current.value) {
+                parent = current;
+                current = current.right;
+            };
+        };
+
+        if (current === null) return;
+
+        if (value < parent.value && current.left === null && current.right === null) {
+            parent.left = null;
+        }
+        else if (value > parent.value && current.left === null && current.right === null) {
+            parent.right = null;
+        }
+        else if (value < parent.value && current.left === null) {
+            parent.left = current.right;
+        }
+        else if (value < parent.value && current.right === null) {
+            parent.left = current.left;
+        }
+         else if (value > parent.value && current.left === null) {
+            parent.right = current.right;
+        }
+        else if (value > parent.value && current.right === null) {
+            parent.right = current.left;
+        } 
+        return;
     };
 };

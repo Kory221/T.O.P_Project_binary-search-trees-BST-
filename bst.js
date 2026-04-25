@@ -96,26 +96,74 @@ class Tree {
             };
         };
 
-        if (current === null) return;
+        if (current === null) {
+            return}
+        else if (current === this.root) {
+            if (current.right === null && current.left !== null) {
+                this.root = current.left;
+            }
+            else if (current.right !== null && current.left === null) {
+                this.root = current.right}
+            else if (current.right === null && current.left === null) {
+                this.root = null;
+            }
+            else {
+                let newCurrent = current.right;
+                let newParent = null;
 
-        if (value < parent.value && current.left === null && current.right === null) {
-            parent.left = null;
+                while (newCurrent.left !== null) {
+                    newParent = newCurrent;
+                    newCurrent = newCurrent.left;
+                }
+                current.value = newCurrent.value;
+                if (newParent !== null) {
+                    newParent.left = newCurrent.right;
+                }
+                else {
+                    current.right = newCurrent.right;
+                }
+            };
+            return;
         }
-        else if (value > parent.value && current.left === null && current.right === null) {
-            parent.right = null;
-        }
-        else if (value < parent.value && current.left === null) {
-            parent.left = current.right;
-        }
-        else if (value < parent.value && current.right === null) {
-            parent.left = current.left;
-        }
-         else if (value > parent.value && current.left === null) {
-            parent.right = current.right;
-        }
-        else if (value > parent.value && current.right === null) {
-            parent.right = current.left;
-        } 
+        else {
+            if (value < parent.value && current.left === null && current.right === null) {
+                parent.left = null;
+            }
+            else if (value > parent.value && current.left === null && current.right === null) {
+                parent.right = null;
+            }
+            else if (value < parent.value && current.left === null) {
+                parent.left = current.right;
+            }
+            else if (value < parent.value && current.right === null) {
+                parent.left = current.left;
+            }
+            else if (value > parent.value && current.left === null) {
+                parent.right = current.right;
+            }
+            else if (value > parent.value && current.right === null) {
+                parent.right = current.left;
+            } 
+            else {
+                let newCurrent = current.right;
+                let newParent = null;
+
+                while (newCurrent.left !== null) {
+                    newParent = newCurrent;
+                    newCurrent = newCurrent.left;
+                }
+                current.value = newCurrent.value;
+                if (newParent !== null) {
+                    newParent.left = newCurrent.right;
+                }
+                else {
+                    current.right = newCurrent.right;
+                }
+            }
+
+        };
+
+        
         return;
     };
 };

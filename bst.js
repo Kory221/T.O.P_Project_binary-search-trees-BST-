@@ -166,4 +166,20 @@ class Tree {
         
         return;
     };
+
+    levelOrderForEach(callback) {
+        
+        if (!callback || typeof(callback) !== "function") throw new Error("callback is required");
+
+       const queue = [];
+       const node = this.root;
+        if (!node) return;
+        queue.push(node);
+        while(queue.length > 0) {
+            const element = queue.shift();
+            callback(element.value);
+            if (element.left !== null) queue.push(element.left);
+            if (element.right !== null) queue.push(element.right);
+        };
+    }
 };

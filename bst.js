@@ -181,5 +181,49 @@ class Tree {
             if (element.left !== null) queue.push(element.left);
             if (element.right !== null) queue.push(element.right);
         };
-    }
+    };
+
+    preOrderForEach(callback) { //<root> <left> <right>
+        if (!callback || typeof(callback) !== "function") throw new Error("callback is required");
+
+        const traverse = (node) => {
+            if (node === null) return;
+            callback (node.value);
+            
+            traverse(node.left);
+            traverse(node.right);
+        }
+
+        traverse (this.root);
+
+    };
+
+    inOrderForEach(callback) { //<left> <root> <right> 
+        if (!callback || typeof(callback) !== "function") throw new Error("callback is required");
+        
+        const traverse = (node) => {
+            if (node === null) return;
+            
+            traverse(node.left);
+            callback (node.value);
+            traverse(node.right);
+        }
+
+        traverse (this.root);
+    };
+
+    postOrderForEach(callback) { //<left> <right> <root>
+        if (!callback || typeof(callback) !== "function") throw new Error("callback is required");
+
+        const traverse = (node) => {
+            if (node === null) return;
+            
+            traverse(node.left);
+            traverse(node.right);
+            callback (node.value);
+        }
+
+        traverse (this.root);
+
+    };
 };

@@ -226,4 +226,34 @@ class Tree {
         traverse (this.root);
 
     };
+
+    height(value) {
+        if (!this.includes(value)) return undefined;
+        let element;
+        
+        let current = this.root;
+
+        while (current !== null) {
+            if (current.value === value) {
+                element = current;
+                break;
+            };
+            if (value < current.value) current = current.left;
+            if (value > current.value) current = current.right;
+        };
+
+        const getHeight = (node) => {
+            if (node.left === null && node.right === null) return 0;
+            if (node === null) return -1; 
+
+            return 1 + Math.max(getHeight(node.left), getHeight(node.right));
+        };
+
+        return getHeight(element);
+        
+    };
+
+    depth(value) {
+        
+    }
 };

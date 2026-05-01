@@ -296,6 +296,11 @@ class Tree {
         return checkBalance(this.root);
     };     
 
-    
+    rebalance () {
+        const arr = [];
+        this.inOrderForEach((element) => arr.push(element));
+        arr.sort((a,b) => a-b); // tri inutile ici, car normalement inOrderForEach sur un BST renvoie déjà les valeurs dans l’ordre trié.
+        this.root = this.buildTree(arr, start=0, end=arr.length -1);
+    };
   
 };

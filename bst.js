@@ -255,6 +255,47 @@ class Tree {
     };
 
     depth(value) {
+        let current = this.root;
+        let depth = 0; 
         
+        while (current !== null) {
+            if (current.value === value) {
+                return depth;
+            }
+            else if (value < current.value) {
+                current = current.left;
+                depth++;
+            }
+            else {
+                current = current.right;
+                depth++;
+            };
+        };
+        return undefined;
     };
+
+    isBalanced() {
+        
+        const getHeight = (element) => {
+            if (element === null) return -1;
+            if (element.left === null && element.right === null) return 0; 
+
+            return 1 + Math.max(getHeight(element.left), getHeight(element.right));
+        };
+
+        const checkBalance = (node) => {
+            if (node === null) return true;
+            if ((getHeight(node.left) - getHeight(node.right)) < -1
+            || (getHeight(node.left) - getHeight(node.right)) > 1) {
+                return false;
+            }
+            else {
+                return checkBalance(node.left) && checkBalance(node.right);
+            };
+        };
+        return checkBalance(this.root);
+    };     
+
+    
+  
 };

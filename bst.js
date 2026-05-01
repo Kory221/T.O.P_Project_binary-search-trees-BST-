@@ -228,7 +228,6 @@ class Tree {
     };
 
     height(value) {
-        if (!this.includes(value)) return undefined;
         let element;
         
         let current = this.root;
@@ -242,9 +241,11 @@ class Tree {
             if (value > current.value) current = current.right;
         };
 
+        if (current === null) return undefined;
+
         const getHeight = (node) => {
-            if (node.left === null && node.right === null) return 0;
-            if (node === null) return -1; 
+            if (node === null) return -1;
+            if (node.left === null && node.right === null) return 0; 
 
             return 1 + Math.max(getHeight(node.left), getHeight(node.right));
         };
@@ -255,5 +256,5 @@ class Tree {
 
     depth(value) {
         
-    }
+    };
 };

@@ -311,4 +311,6 @@ function createRandomArray (length) {
     for (let i=1; i<length; i++) {
         array.push (Math.floor(Math.random()*100));
     };
+
+    return array;
 };

@@ -300,7 +300,7 @@ class Tree {
         const arr = [];
         this.inOrderForEach((element) => arr.push(element));
         arr.sort((a,b) => a-b); // tri inutile ici, car normalement inOrderForEach sur un BST renvoie déjà les valeurs dans l’ordre trié.
-        this.root = this.buildTree(arr, start=0, end=arr.length -1);
+        this.root = this.buildTree(arr);
     };
   
 };
@@ -322,7 +322,7 @@ const tree = new Tree(arr);
 
 console.log("random array : ", arr);
 console.log("cleaned arr : ", tree.cleanArray(arr));
-console.log(tree);
+console.log("Our initial tree : ",JSON.parse(JSON.stringify(tree)));
 console.log("is balanced ? ", tree.isBalanced());
 
 console.log("levelOrderForEach : ")
@@ -345,6 +345,26 @@ tree.insert(Math.floor(Math.random() * 100) + 101);
 tree.insert(Math.floor(Math.random() * 100) + 101);
 tree.insert(Math.floor(Math.random() * 100) + 101);
 
-console.log("inOrderForEach after insert : ");
+console.log("inOrderForEach after insert some numbers : ");
+tree.inOrderForEach(console.log);
+console.log("isBalanced after insert these numbers? ", tree.isBalanced());
+
+console.log("preOrderForEach before rebalance : ");
+tree.preOrderForEach(console.log);
+
+tree.rebalance();
+console.log("isBalanced after calling 'tree.rebalance()' ?", tree.isBalanced());
+
+console.log("preOrderForEach after rebalance : ");
+tree.preOrderForEach(console.log);
+
+console.log("levelOrderForEach after rebalance : ");
+tree.levelOrderForEach(console.log);
+
+console.log("inOrderForEach after rebalance : ");
 tree.inOrderForEach(console.log);
 
+console.log("postOrderForEach after rebalance : ");
+tree.postOrderForEach(console.log);
+
+console.log("Our final tree", tree);

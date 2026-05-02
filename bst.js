@@ -308,7 +308,7 @@ class Tree {
 //function that returns an array of random numbers less than 100
 function createRandomArray (length) {
     const array = []; 
-    for (let i=1; i<length; i++) {
+    for (let i=1; i<=length; i++) {
         array.push (Math.floor(Math.random()*100));
     };
 

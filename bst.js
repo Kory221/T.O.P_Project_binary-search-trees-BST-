@@ -67,7 +67,7 @@ class Tree {
                 parent = current;
                 current = current.left;
             }
-            if (value > current.value) {
+            else if (value > current.value) {
                 parent = current;
                 current = current.right;
             }
@@ -305,6 +305,8 @@ class Tree {
   
 };
 
+// NOW WE TEST IT !
+
 //function that returns an array of random numbers less than 100
 function createRandomArray (length) {
     const array = []; 
@@ -314,3 +316,35 @@ function createRandomArray (length) {
 
     return array;
 };
+
+const arr = createRandomArray(15);
+const tree = new Tree(arr);
+
+console.log("random array : ", arr);
+console.log("cleaned arr : ", tree.cleanArray(arr));
+console.log(tree);
+console.log("is balanced ? ", tree.isBalanced());
+
+console.log("levelOrderForEach : ")
+tree.levelOrderForEach(console.log);
+
+console.log("preOrderForEach : ");
+tree.preOrderForEach(console.log);
+
+console.log("postOrderForEach : ");
+tree.postOrderForEach(console.log);
+
+console.log("inOrderForEach : ");
+tree.inOrderForEach(console.log);
+
+//insert some elements randomly
+tree.insert(Math.floor(Math.random() * 100) + 101);
+tree.insert(Math.floor(Math.random() * 100) + 101);
+tree.insert(Math.floor(Math.random() * 100) + 101);
+tree.insert(Math.floor(Math.random() * 100) + 101);
+tree.insert(Math.floor(Math.random() * 100) + 101);
+tree.insert(Math.floor(Math.random() * 100) + 101);
+
+console.log("inOrderForEach after insert : ");
+tree.inOrderForEach(console.log);
+
